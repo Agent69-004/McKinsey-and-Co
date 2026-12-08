@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock assessment: Module 1</title>
+<meta name="claude:search" content="A timed practice exam in the style of a game-based consulting assessment. Module 1 is a research study with drag-and-drop data collection, calculations, a report, chart choice and maths cases, followed by scores and worked solutions. Also a case interview numeracy mock test.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#16233b;--soft:#5a667c;--desk:#e6eae9;--sheet:#fff;--line:#cbd3d4;--accent:#14655f;--accent-soft:#dcefec;--journal:#fbf6df;--rule:#e3d9ae;--warn:#a35f00;--alarm:#b0261d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--desk);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+#app{height:100%;display:flex;flex-direction:column}
+h1,h2,h3{line-height:1.2;margin:0 0 .6em}h1{font-size:1.9rem}h2{font-size:1.35rem}h3{font-size:1.05rem}
+p{margin:0 0 .8em;max-width:70ch}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:6px;padding:.45em 1em}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible,summary:focus-visible{outline:3px solid #e09b1f;outline-offset:1px}
+input,select{font:inherit;color:var(--ink);border:1px solid #8f9ba0;border-radius:5px;padding:.35em .5em;background:#fff}
+.bar{display:flex;align-items:center;gap:1.5rem;background:var(--ink);color:#fff;padding:.55rem 1.2rem;flex-wrap:wrap}
+.bar strong{font-size:1.02rem}
+.steps{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;font-size:.9rem}
+.steps li{padding:.2em .8em;border-radius:4px;color:#aab6cc}
+.steps li.on{background:#fff;color:var(--ink);font-weight:600}
+.steps li.done{color:#fff;text-decoration:line-through;text-decoration-color:#6f7f9c}
+.clock{margin-left:auto;font-variant-numeric:tabular-nums;font-size:1.6rem;font-weight:700;letter-spacing:.02em;padding:0 .4em;border-radius:5px}
+.clock.low{background:var(--warn)}.clock.last{background:var(--alarm)}
+.body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.body.solo{grid-template-columns:minmax(0,1fr)}
+.work{overflow:auto;padding:1.4rem clamp(.8rem,3vw,2.4rem)}
+.side{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);background:#f4f6f5}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:1.2rem 1.4rem;margin:0 0 1rem;max-width:900px}
+.foot{display:flex;gap:.8rem;align-items:center;padding:.6rem 1.2rem;background:var(--sheet);border-top:1px solid var(--line);flex-wrap:wrap}
+.foot .push{margin-left:auto}
+.link{border:0;background:none;color:var(--soft);text-decoration:underline;padding:.2em}
+.goal{border-left:5px solid var(--accent)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:#eef2f1;font-weight:600;font-size:.9rem}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;min-width:3.4em;text-align:center;padding:.05em .55em;border:1px dashed #7d9794;border-radius:4px;background:#f6fbfa;cursor:grab;touch-action:none;user-select:none;font-variant-numeric:tabular-nums}
+.chip.used{background:#e4e7e7;color:#8b9496;border-style:solid;cursor:default}
+.ghost{position:fixed;z-index:60;pointer-events:none;background:var(--journal);border:1px solid var(--ink);border-radius:5px;padding:.3em .7em;box-shadow:0 6px 18px #0004;font-size:.85rem;max-width:260px}
+.journal{flex:1;min-height:140px;overflow:auto;background:var(--journal);border-left:3px double #c9a24a;padding:0 .8rem 1rem;font-family:Newsreader,Georgia,serif}
+.journal.over{outline:3px solid var(--accent);outline-offset:-3px}
+.journal h3{margin:0;line-height:34px;font-size:1.15rem}
+.journal ul{list-style:none;margin:0;padding:0}
+.journal li{display:flex;align-items:baseline;gap:.5rem;min-height:34px;line-height:17px;padding:8px 0 9px;font-size:.98rem;border-bottom:1px solid var(--rule)}
+.journal li span{flex:1}
+.journal li button{font:600 1rem Figtree,sans-serif;padding:0 .4em;line-height:1.4;font-variant-numeric:tabular-nums}
+.journal li .x{border:0;background:none;color:var(--soft)}
+.empty{color:#7a6c3a;font-style:italic;padding-top:8px}
+.calc{padding:.4rem .7rem .6rem;border-top:1px solid var(--line)}
+.calc input{width:100%;font-size:1.2rem;text-align:right;font-variant-numeric:tabular-nums;margin-bottom:.4rem}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem}
+.keys button{padding:.1em 0;font-variant-numeric:tabular-nums}
+.tape{font-size:.82rem;color:var(--soft);min-height:1.3em;max-height:2.7em;overflow:auto;text-align:right;margin-bottom:.2rem}
+.tape button{border:0;background:none;padding:0;color:var(--soft);display:block;margin-left:auto;font-size:.82rem}
+.answer{display:flex;align-items:center;gap:.6rem;margin-top:1rem}
+.answer input{width:11rem;font-size:1.2rem}
+.opts label{display:flex;gap:.7rem;border:1px solid var(--line);border-radius:6px;padding:.6rem .9rem;margin-bottom:.45rem;max-width:420px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.dots{display:flex;gap:.3rem}
+.dots button{width:2.2rem;padding:.2em 0}
+.dots button.filled{background:var(--accent-soft)}
+.dots button.on{border:2px solid var(--ink);font-weight:700}
+.report p{line-height:2.6;max-width:75ch}
+.report input{width:7rem;line-height:1.4}.report select{line-height:1.4}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.9rem;max-width:900px}
+.charts label{background:#fff;border:2px solid var(--line);border-radius:8px;padding:.7rem;cursor:pointer}
+.charts label:has(input:checked){border-color:var(--accent);background:#f3faf9}
+.charts svg{width:100%;height:auto;display:block;font-family:Figtree,sans-serif}
+.center{margin:auto;padding:1.5rem;max-width:760px;width:100%}
+.scrollpage{height:100%;overflow:auto;display:flex;flex-direction:column}
+.modal{position:fixed;inset:0;background:#0c1426cc;display:flex;align-items:center;justify-content:center;padding:1rem;z-index:50}
+.modal .sheet{max-width:460px;margin:0}
+.big{font-size:3rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.meter{height:8px;background:#e1e6e6;border-radius:4px;overflow:hidden;margin-top:.4rem}
+.meter i{display:block;height:100%;background:var(--accent)}
+.ok{color:var(--accent);font-weight:600}.no{color:var(--alarm);font-weight:600}.slow{color:var(--warn);font-weight:600}
+details{border:1px solid var(--line);border-radius:6px;padding:.6rem .9rem;margin-bottom:.5rem;background:#fff}
+summary{cursor:pointer;font-weight:600}
+details ol{margin:.5rem 0 0;padding-left:1.3rem}
+@media (max-width:820px){#app{height:auto;min-height:100%}.body{display:block}.work{overflow:visible}.side{border-left:0;border-top:1px solid var(--line)}.journal{max-height:260px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<script>
+"use strict";
+/* ---------- Seeded content generator (pure: no DOM) ---------- */
+function rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function kit(seed){const r=rng(seed);const int=(lo,hi,step=1)=>lo+step*Math.floor(r()*(Math.floor((hi-lo)/step)+1));
+  const pick=a=>a[Math.floor(r()*a.length)];const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};return{r,int,pick,shuffle}}
+const fmt=(n,dp)=>Number(n).toLocaleString('en-US',dp===undefined?{maximumFractionDigits:4}:{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const round=(x,dp)=>{const m=10**dp;return Math.round((x+Math.sign(x)*1e-9)*m)/m};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+/* numeric question: accepts answers within one unit of the last requested decimal */
+function num(o){const dp=o.dp||0;return Object.assign({type:'num',dp,tol:o.tol!==undefined?o.tol:(dp?10**-dp:0)},o,{answer:round(o.answer,dp)})}
+
+function studyData(k){
+  for(let attempt=0;attempt<5000;attempt++){
+    const names=k.shuffle(['Alder','Birch','Cedar','Hazel','Linden','Rowan','Juniper','Willow']).slice(0,3);
+    const rec=k.pick([2.0,2.2,2.4,2.5,2.6]);
+    const v=names.map(n=>{const area=k.int(40,180,5);const c1=Math.round(area*(k.int(165,310,5)/100));
+      const c2=Math.round(c1*(1+k.int(-18,24)/100));
+      return{name:n,area,c1,c2,c5:Math.round(c1*(k.int(80,125)/100)),land:area+k.int(60,400,5),keepers:k.int(6,38),
+        f1:k.int(22,48),f2:k.int(22,48),honey:k.int(14,36)}});
+    const g=v.map(x=>(x.c2/x.c1-1)*100), den=v.map(x=>x.c2/x.area);
+    const C1=sum(v.map(x=>x.c1)),C2=sum(v.map(x=>x.c2)),A=sum(v.map(x=>x.area));
+    const wf=sum(v.map(x=>x.area*x.f2))/A, sf=sum(v.map(x=>x.f2))/3;
+    const meets=v.filter(x=>x.c2*10>=Math.round(rec*10)*x.area).length;
+    const apart=(a,d)=>a.every((x,i)=>a.every((y,j)=>i===j||Math.abs(x-y)>=d));
+    const ratios=v.map(x=>(x.c2/C2)/(x.area/A));
+    if(!apart(g,3)||!apart(den,0.1)||!apart(v.map(x=>x.area),10)||!apart(v.map(x=>x.f2),2))continue;
+    if(!(g.some(x=>x<-2)&&g.some(x=>x>2)))continue;
+    if(Math.abs(C2/C1-1)<0.015||Math.abs(wf-sf)<0.6||meets<1||meets>2)continue;
+    if(den.some(d=>Math.abs(d-rec)<0.03))continue;
+    if(ratios.every(x=>Math.abs(x-1)<0.05))continue;
+    return{v,rec,fee:k.int(45,95,5),frost:k.int(3,14),species:k.int(18,64),age:k.int(9,27)};
+  }
+  throw new Error('no valid study data');
+}
+
+function study(k){
+  const D=studyData(k), v=D.v, R=Math.round(D.rec*10);
+  const C1=sum(v.map(x=>x.c1)),C2=sum(v.map(x=>x.c2)),A=sum(v.map(x=>x.area));
+  const growth=v.map(x=>(x.c2/x.c1-1)*100), dens=v.map(x=>x.c2/x.area);
+  const wf=sum(v.map(x=>x.area*x.f2))/A, sf=sum(v.map(x=>x.f2))/3;
+  const short=v.map(x=>Math.max(0,Math.ceil((R*x.area-10*x.c2)/10)));
+  const meets=short.filter(s=>s===0).length;
+  const argmax=a=>a.indexOf(Math.max(...a));
+  const names=v.map(x=>x.name);
+  const nm=i=>v[i].name+' Valley';
+  const data={};
+  const add=(id,label,value,unit,key)=>{data[id]={id,label,value,unit,key:!!key};return id};
+  v.forEach((x,i)=>{
+    add('c5_'+i,nm(i)+': colonies, spring five years ago',x.c5,'');
+    add('c1_'+i,nm(i)+': colonies, last spring',x.c1,'',true);
+    add('c2_'+i,nm(i)+': colonies, this spring',x.c2,'',true);
+    add('land_'+i,nm(i)+': total land area',x.land,'ha');
+    add('area_'+i,nm(i)+': orchard area',x.area,'ha',true);
+    add('keep_'+i,nm(i)+': registered beekeepers',x.keepers,'');
+    add('f1_'+i,nm(i)+': fruit set, last year',x.f1,'%');
+    add('f2_'+i,nm(i)+': fruit set, this year',x.f2,'%',true);
+    add('honey_'+i,nm(i)+': honey per colony',x.honey,'kg');
+  });
+  add('rec','Recommended colonies per hectare of orchard',D.rec,'',true);
+  add('fee','Rental fee per colony per season',D.fee,'');
+  add('frost','Frost nights during blossom',D.frost,'');
+  add('species','Wild bee species recorded',D.species,'');
+  add('age','Average orchard tree age',D.age,'years');
+  const goal='Find out how colony numbers have changed since last spring, whether each valley now has enough colonies for its orchards, and how well fruit is setting this year across the orchard area as a whole.';
+
+  const c=k.int(0,2), below=k.pick([0,1,2].filter(i=>short[i]>0));
+  let q=(c+1)%3; if(Math.abs((v[q].c2/C2)/(v[q].area/A)-1)<0.05) q=[0,1,2].find(i=>Math.abs((v[i].c2/C2)/(v[i].area/A)-1)>=0.05);
+  const share=(v[q].c2/C2)/(v[q].area/A);
+  const proj=sum(v.map(x=>x.c2*x.c2/x.c1));
+  const best=argmax(growth);
+  const B=[
+    num({id:'b1',skill:'pct',title:'Overall change',text:'By what percentage did the total number of colonies in the three valleys change from last spring to this spring? Use a minus sign for a fall.',unit:'%',dp:1,answer:(C2/C1-1)*100,
+      steps:[`Last spring total: ${v.map(x=>x.c1).join(' + ')} = ${fmt(C1)}`,`This spring total: ${v.map(x=>x.c2).join(' + ')} = ${fmt(C2)}`,`(${fmt(C2)} ÷ ${fmt(C1)} − 1) × 100 = ${fmt((C2/C1-1)*100,2)}%`,'Do not average the three valley percentages: the valleys are different sizes.']}),
+    {id:'b2',type:'choice',skill:'pct',title:'Fastest growth',text:'Which valley had the largest percentage increase in colonies since last spring?',options:names.map(nm=>nm+' Valley'),answer:best,
+      steps:v.map((x,i)=>`${x.name}: (${x.c2} ÷ ${x.c1} − 1) × 100 = ${fmt(growth[i],1)}%`).concat([`Largest: ${nm(best)}. Compare percentages, not the number of colonies added.`])},
+    num({id:'b3',skill:'rate',title:'Stocking density',text:`How many colonies per hectare of orchard does ${nm(c)} have this spring?`,unit:'per ha',dp:2,answer:dens[c],
+      steps:[`${v[c].c2} colonies ÷ ${v[c].area} ha of orchard = ${fmt(dens[c],3)}`,'Use orchard area, not total land area.']}),
+    num({id:'b4',skill:'weighted',title:'Fruit set across all orchards',text:'What is this year’s average fruit set across the three valleys, weighted by orchard area?',unit:'%',dp:1,answer:wf,
+      steps:[`Multiply and add: ${v.map(x=>`${x.area}×${x.f2}`).join(' + ')} = ${fmt(sum(v.map(x=>x.area*x.f2)))}`,`Total orchard area: ${A} ha`,`${fmt(sum(v.map(x=>x.area*x.f2)))} ÷ ${A} = ${fmt(wf,2)}%`,`The simple average, ${fmt(sf,2)}%, ignores orchard size.`]}),
+    num({id:'b5',skill:'rate',title:'Closing the gap',text:`What is the smallest number of extra colonies ${nm(below)} needs to reach the recommended stocking?`,unit:'colonies',answer:short[below],
+      steps:[`Required: ${D.rec} × ${v[below].area} = ${fmt(R*v[below].area/10,1)} colonies`,`Shortfall: ${fmt(R*v[below].area/10,1)} − ${v[below].c2} = ${fmt(R*v[below].area/10-v[below].c2,1)}`,`Round up to whole colonies: ${short[below]}`]}),
+    num({id:'b6',skill:'ratio',title:'Share against share',text:`Divide ${nm(q)}’s share of all colonies this spring by its share of all orchard area. What is the ratio?`,unit:'',dp:2,answer:share,
+      steps:[`Share of colonies: ${v[q].c2} ÷ ${fmt(C2)} = ${fmt(v[q].c2/C2*100,2)}%`,`Share of orchard area: ${v[q].area} ÷ ${A} = ${fmt(v[q].area/A*100,2)}%`,`Ratio of the two shares = ${fmt(share,3)}`]}),
+    num({id:'b7',skill:'compound',title:'Next spring',text:'Suppose each valley changes next spring by the same percentage as it did this spring. How many colonies would there be in total? Round to the nearest whole colony.',unit:'colonies',answer:proj,tol:2,
+      steps:v.map(x=>`${x.name}: ${x.c2} × (${x.c2} ÷ ${x.c1}) = ${fmt(x.c2*x.c2/x.c1,1)}`).concat([`Total: ${fmt(proj,1)}, which rounds to ${fmt(Math.round(proj))}`])}),
+  ];
+  const totalShort=sum(short), up=C2>C1, bestDen=argmax(dens);
+  const reportSteps={
+    r1:[`Total went from ${fmt(C1)} to ${fmt(C2)}, so it ${up?'rose':'fell'}.`],
+    r2:[`|${fmt(C2)} ÷ ${fmt(C1)} − 1| × 100 = ${fmt(Math.abs(C2/C1-1)*100,2)}%`],
+    r3:v.map((x,i)=>`${x.name}: ${x.c2} ÷ ${x.area} = ${fmt(dens[i],2)} per ha`),
+    r4:v.map((x,i)=>`${x.name}: ${fmt(dens[i],2)} against ${D.rec} → ${short[i]?'below':'meets it'}`),
+    r5:[`Weighted: ${fmt(wf,2)}%. Simple: ${fmt(sf,2)}%.`],
+    r6:v.map((x,i)=>`${x.name}: ${short[i]?`${D.rec} × ${x.area} − ${x.c2}, rounded up = ${short[i]}`:'no shortfall'}`).concat([`Total: ${totalShort}`])};
+  const R_=[
+    {id:'r1',type:'choice',skill:'pct',title:'Report: direction of change',options:['rose','fell'],answer:up?0:1},
+    num({id:'r2',skill:'pct',title:'Report: size of change',unit:'%',dp:1,answer:Math.abs(C2/C1-1)*100}),
+    {id:'r3',type:'choice',skill:'rate',title:'Report: densest valley',options:names.map(n=>n+' Valley'),answer:bestDen},
+    {id:'r4',type:'choice',skill:'rate',title:'Report: valleys meeting the recommendation',options:['0','1','2','3'],answer:meets},
+    {id:'r5',type:'choice',skill:'weighted',title:'Report: weighted against simple average',options:['higher than','lower than','the same as'],answer:wf>sf?0:1},
+    num({id:'r6',skill:'rate',title:'Report: colonies still needed',unit:'colonies',answer:totalShort}),
+  ].map(x=>Object.assign(x,{steps:reportSteps[x.id],text:x.title.replace('Report: ','Report blank, ')}));
+
+  const mk=(kind,series,labels,note)=>({kind,series,labels,note});
+  const charts=k.shuffle([
+    mk('grouped',[v.map(x=>x.c1),v.map(x=>x.c2)],['Last spring','This spring'],'Correct: side-by-side bars compare two years within each valley, using the right figures.'),
+    mk('grouped',[v.map(x=>x.c5),v.map(x=>x.c2)],['Last spring','This spring'],'Wrong data: the first series is the count from five years ago, labelled as last spring.'),
+    mk('pies',[v.map(x=>x.c1),v.map(x=>x.c2)],['Last spring','This spring'],'Pies show shares of a total, so they hide whether a valley’s count went up or down.'),
+    mk('lines',[v.map(x=>x.c1),v.map(x=>x.c2)],['Last spring','This spring'],'A line implies a trend from one valley to the next, but valleys have no order.'),
+  ]);
+  const chart={id:'chart',type:'chart',skill:'chart',title:'Choose the chart',text:'The report needs one figure comparing the number of colonies in each valley last spring and this spring. Which chart should it use?',charts,answer:charts.findIndex(c=>c.note.startsWith('Correct')),
+    steps:charts.map((c,i)=>`Chart ${'ABCD'[i]}: ${c.note}`)};
+  return{names,data,goal,D,B,report:R_,chart};
+}
+
+/* ---------- Phase D: short separate cases ---------- */
+const CASES=[
+ k=>{let p=[k.int(12,20),k.int(24,34),k.int(45,70,5)],s=k.pick([[50,30,20],[60,25,15],[45,35,20],[55,25,20],[40,45,15]]);const a=(p[0]*s[0]+p[1]*s[1]+p[2]*s[2])/100;const seats=k.int(300,900,50);
+  return num({skill:'weighted',title:'Ticket mix',text:`A theatre sells three ticket types. Standard costs ${p[0]} and makes up ${s[0]}% of tickets sold. Premium costs ${p[1]} and makes up ${s[1]}%. Box costs ${p[2]} and makes up ${s[2]}%. The theatre has ${seats} seats. What is the average revenue per ticket sold?`,dp:2,unit:'',answer:a,vars:{p,s},
+  steps:[`${p[0]}×${s[0]/100} + ${p[1]}×${s[1]/100} + ${p[2]}×${s[2]/100} = ${fmt(a,2)}`,'Seat count is not needed.']})},
+ k=>{const u=k.int(8,25),d=k.int(5,18),cost=k.int(2,9);const a=((1+u/100)*(1-d/100)-1)*100;
+  return num({skill:'compound',title:'Price and volume',text:`A bakery raises its prices by ${u}%. The number of items sold then falls by ${d}%. Ingredient costs rose ${cost}% over the same period. By what percentage did revenue change? Use a minus sign for a fall.`,dp:1,unit:'%',answer:a,vars:{u,d},
+  steps:[`Revenue = price × volume: ${fmt(1+u/100,2)} × ${fmt(1-d/100,2)} = ${fmt((1+u/100)*(1-d/100),4)}`,`Change = ${fmt(a,2)}%. Percentages multiply, they do not simply subtract.`]})},
+ k=>{const ratio=k.pick([[5,3,2],[6,3,1],[4,3,1],[7,5,3],[5,4,1]]),unit=k.int(8,30)*1000,t=unit*sum(ratio),m=k.pick([10,15,20,25]),staff=k.int(14,60);
+  const small=ratio[2]*unit,big=ratio[0]*unit,a=small+big*m/100;
+  return num({skill:'ratio',title:'Budget split',text:`A budget of ${fmt(t)} is split between research, sales and support in the ratio ${ratio.join(' : ')}. The firm has ${staff} staff. Management then moves ${m}% of the research budget to support. What is the new support budget?`,unit:'',answer:a,vars:{ratio,t,m},
+  steps:[`One part = ${fmt(t)} ÷ ${sum(ratio)} = ${fmt(unit)}`,`Research ${fmt(big)}, support ${fmt(small)}`,`${fmt(small)} + ${m}% × ${fmt(big)} = ${fmt(a)}`]})},
+ k=>{const v=k.int(6,18),margin=k.int(7,23),p=v+margin,F=k.int(12,60)*1000,T=k.int(5,30)*1000,cap=k.int(9,20)*1000;const a=Math.ceil((F+T)/margin);
+  return num({skill:'breakeven',title:'Profit target',text:`A workshop sells lamps for ${p} each. Each lamp costs ${v} in materials and labour. Fixed costs are ${fmt(F)} a year and capacity is ${fmt(cap)} lamps. What is the smallest number of lamps it must sell to make a yearly profit of at least ${fmt(T)}?`,unit:'lamps',answer:a,vars:{p,v,F,T},
+  steps:[`Contribution per lamp: ${p} − ${v} = ${margin}`,`(${fmt(F)} + ${fmt(T)}) ÷ ${margin} = ${fmt((F+T)/margin,2)}`,`Round up: ${fmt(a)}`]})},
+ k=>{const n=k.int(10,45)*2000,s=k.pick([4,5,8,10,12]),c=k.pick([15,20,25,30]),fee=k.int(6,24),bounce=k.int(30,60);const a=n*s*c*fee/10000;
+  return num({skill:'funnel',title:'Sign-up funnel',text:`An app page had ${fmt(n)} visitors last month and ${bounce}% left within ten seconds. Of all visitors, ${s}% started a free trial. Of those trial users, ${c}% went on to pay a monthly fee of ${fee}. What monthly revenue did these new payers bring?`,unit:'',answer:a,vars:{n,s,c,fee},
+  steps:[`Trials: ${fmt(n)} × ${s}% = ${fmt(n*s/100)}`,`Payers: ${fmt(n*s/100)} × ${c}% = ${fmt(n*s*c/10000)}`,`Revenue: ${fmt(n*s*c/10000)} × ${fee} = ${fmt(a)}`,'The share who left early is already inside "all visitors".']})},
+ k=>{let n,m,x,target,y;do{n=k.int(10,30);m=k.int(5,n-1);target=k.int(60,90);x=target-k.int(2,12);y=(target*n-x*m)/(n-m)}while(!Number.isInteger(y)||y>100);
+  const open=k.int(8,14);
+  return num({skill:'weighted',title:'Closing the average',text:`A chain has ${n} shops, each open ${open} hours a day. It wants an average satisfaction score of ${target} across all shops. The ${m} shops surveyed so far average ${x}. What average must the remaining shops reach?`,unit:'points',answer:y,vars:{n,m,x,target},
+  steps:[`Total needed: ${target} × ${n} = ${fmt(target*n)}`,`Already scored: ${x} × ${m} = ${fmt(x*m)}`,`(${fmt(target*n)} − ${fmt(x*m)}) ÷ ${n-m} = ${y}`]})},
+ k=>{const m=k.int(4,8),h=k.int(3,8),rate=k.int(12,40),u=m*h*rate,m2=m+k.int(1,5),u2=k.int(2,6)*u/2,shift=k.int(7,10);const a=u2/(rate*m2);
+  return num({skill:'rate',title:'Machine hours',text:`${m} identical machines make ${fmt(u)} parts in ${h} hours. A shift lasts ${shift} hours. How many hours would ${m2} of these machines need to make ${fmt(u2)} parts?`,dp:2,unit:'hours',answer:a,vars:{m,h,u,m2,u2},
+  steps:[`Parts per machine-hour: ${fmt(u)} ÷ (${m} × ${h}) = ${rate}`,`${m2} machines make ${rate*m2} parts per hour`,`${fmt(u2)} ÷ ${rate*m2} = ${fmt(a,3)} hours`]})},
+ k=>{const d=k.pick([10,15,20,25,30]),t=k.pick([5,8,10,20]),orig=k.int(12,90)*20,paid=orig*(100-d)*(100+t)/10000,ship=k.int(5,20);
+  return num({skill:'reverse',title:'Original price',text:`A desk was discounted by ${d}%, and ${t}% tax was then added to the discounted price. The customer paid ${fmt(paid,2)} for the desk, plus ${ship} delivery charged separately. What was the price before the discount and tax?`,dp:2,unit:'',answer:orig,vars:{d,t,paid},
+  steps:[`Combined factor: ${fmt(1-d/100,2)} × ${fmt(1+t/100,2)} = ${fmt((1-d/100)*(1+t/100),4)}`,`${fmt(paid,2)} ÷ ${fmt((1-d/100)*(1+t/100),4)} = ${fmt(orig,2)}`,'Delivery is separate, so leave it out.']})},
+ k=>{const M=k.int(200,900,10),g=k.int(4,15),s1=k.int(12,30),s2=s1+k.pick([-4,-3,-2,2,3,4,5]),firms=k.int(5,14);const a=((1+g/100)*s2/s1-1)*100;
+  return num({skill:'compound',title:'Market share',text:`A market worth ${M} million with ${firms} competitors grows by ${g}% in a year. Over that year, one firm’s market share moves from ${s1}% to ${s2}%. By what percentage did that firm’s sales change? Use a minus sign for a fall.`,dp:1,unit:'%',answer:a,vars:{g,s1,s2},
+  steps:[`Sales factor = market factor × share factor = ${fmt(1+g/100,2)} × (${s2} ÷ ${s1})`,`= ${fmt((1+g/100)*s2/s1,4)}, so ${fmt(a,2)}%`]})},
+];
+
+function makeExam(seed){
+  const k=kit(seed);
+  const s=study(k);
+  const cases=k.shuffle(CASES.map((f,i)=>i)).slice(0,6).map((i,n)=>Object.assign(CASES[i](k),{id:'d'+(n+1),template:i}));
+  return{seed,study:s,cases};
+}
+function parseNum(s){if(s===undefined||s===null)return NaN;const t=String(s).replace(/[,\s%]/g,'').replace('−','-');return /^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)?Number(t):NaN}
+function isRight(q,a){if(a===undefined||a===null||a==='')return false;if(q.type==='num'){const n=parseNum(a);return!isNaN(n)&&Math.abs(n-q.answer)<=q.tol+1e-9}return Number(a)===q.answer}
+
+/* ---------- Calculator: small expression parser, no eval ---------- */
+function calc(src){
+  const s=String(src).replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/[,\s]/g,'');let i=0;
+  const expr=()=>{let v=term();while(s[i]==='+'||s[i]==='-'){const o=s[i++];const t=term();v=o==='+'?v+t:v-t}return v};
+  const term=()=>{let v=unary();while(s[i]==='*'||s[i]==='/'){const o=s[i++];const t=unary();v=o==='*'?v*t:v/t}return v};
+  const unary=()=>{if(s[i]==='-'){i++;return-unary()}if(s[i]==='+'){i++;return unary()}return post()};
+  const post=()=>{let v=prim();while(s[i]==='%'){i++;v/=100}return v};
+  const prim=()=>{if(s[i]==='('){i++;const v=expr();if(s[i]===')')i++;else if(i<s.length)throw 0;return v}const m=/^(\d+(\.\d*)?|\.\d+)/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return Number(m[0])};
+  const v=expr();if(i!==s.length||!isFinite(v))throw 0;return Math.round(v*1e10)/1e10;
+}
+/* ---------- State ---------- */
+const KEY='mockexam.v1', DURATION=35*60*1000;
+const $=(s,r=document)=>r.querySelector(s), app=$('#app'), layer=$('#layer');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const newSeed=()=>1+Math.floor(Math.random()*999999);
+let S, X;
+function fresh(seed){return{seed,screen:'intro',tut:0,phase:0,qi:0,end:0,start:0,journal:[],ans:{},times:{},cur:null,since:0,exits:0,timedOut:false,tape:[],finished:0}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.seed)return s}catch(e){}return null}
+
+/* ---------- Time ---------- */
+function track(id){const now=S.end?Math.min(Date.now(),S.end):Date.now();if(S.cur)S.times[S.cur]=(S.times[S.cur]||0)+Math.max(0,now-S.since);S.cur=id;S.since=now}
+const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const dur=ms=>{const t=Math.round((ms||0)/1000);return t<60?t+' s':Math.floor(t/60)+' min '+String(t%60).padStart(2,'0')+' s'};
+const expired=()=>S.screen==='run'&&Date.now()>=S.end;
+function tick(){if(S.screen!=='run')return;if(expired())return timeUp();const el=$('#clock');if(el){const left=S.end-Date.now();el.textContent=mmss(left);el.className='clock'+(left<=60000?' last':left<=300000?' low':'')}}
+setInterval(tick,250);document.addEventListener('visibilitychange',()=>{tick();save()});
+function timeUp(){track(null);S.timedOut=true;S.screen='timeup';S.finished=S.end;save();render()}
+function finish(){track(null);S.screen='results';S.finished=Date.now();save();leaveFull();render()}
+
+/* ---------- Full screen ---------- */
+let wasFull=false, waived=false;
+const goFull=()=>{try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p)p.catch(()=>{})}catch(e){}};
+const leaveFull=()=>{wasFull=false;try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}};
+document.addEventListener('fullscreenchange',()=>{
+  if(document.fullscreenElement){wasFull=true;if(layer.dataset.kind==='full')closeModal();return}
+  if(wasFull&&!waived&&S.screen==='run'){S.exits++;save();modal('<h2>You left full screen</h2><p>The clock is still running. This exit is recorded in your results.</p><button class="primary" data-act="refull">Return to full screen</button> <button class="link" data-act="waive">Continue in the window</button>','full')}
+});
+function modal(html,kind){layer.dataset.kind=kind||'';layer.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="sheet">${html}</div></div>`;const b=$('button',layer);if(b)b.focus()}
+function closeModal(){layer.innerHTML='';layer.dataset.kind=''}
+let confirmFn=null;
+function ask(title,text,yes,fn){confirmFn=fn;modal(`<h2>${title}</h2><p>${text}</p><button class="primary" data-act="yes">${yes}</button> <button data-act="no">Go back</button>`,'ask')}
+
+/* ---------- Pieces ---------- */
+const PHASES=['A. Collect','B. Analyse','C. Report','D. Cases'];
+const bar=(title,phase,clock)=>`<header class="bar"><strong>${title}</strong>${phase===null?'':`<ol class="steps">${PHASES.map((p,i)=>`<li class="${i===phase?'on':i<phase?'done':''}">${p}</li>`).join('')}</ol>`}${clock?'<span class="clock" id="clock" role="timer"></span>':''}</header>`;
+const chip=(d,show)=>`<span class="chip${S.journal.includes(d.id)?' used':''}" tabindex="0" role="button" data-id="${d.id}" aria-label="Add to journal: ${esc(d.label)}, ${d.value} ${d.unit}">${show||fmt(d.value)}</span>`;
+function journalHTML(editable){
+  const items=S.journal.map(id=>X.study.data[id]);
+  return`<section class="journal" id="journal" aria-label="Journal"><h3>Journal${items.length?` (${items.length})`:''}</h3>${items.length?`<ul>${items.map(d=>`<li><span>${esc(d.label)}</span>${editable?`<button class="x" data-act="drop" data-id="${d.id}" aria-label="Remove">×</button><b>${fmt(d.value)}${d.unit?' '+d.unit:''}</b>`:`<button data-act="use" data-v="${d.value}" title="Send to calculator">${fmt(d.value)}${d.unit?' '+d.unit:''}</button>`}</li>`).join('')}</ul>`:`<div class="empty">${editable?'Drag figures here.':'No data was saved.'}</div>`}</section>`}
+function calcHTML(){
+  const keys=['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','%','='];
+  return`<section class="calc" aria-label="Calculator"><div class="tape" id="tape">${tapeHTML()}</div><input id="screen" autocomplete="off" inputmode="decimal" aria-label="Calculator display" placeholder="0"><div class="keys">${keys.map(k=>`<button data-key="${k}"${k==='='?' class="primary"':''}>${k}</button>`).join('')}</div></section>`}
+const tapeHTML=()=>S.tape.slice(-4).map(t=>`<button data-act="use" data-v="${t.r}">${esc(t.e)} = <b>${fmt(t.r)}</b></button>`).join('');
+function press(k){const i=$('#screen');if(!i)return;
+  if(k==='C')i.value='';
+  else if(k==='='){if(!i.value)return;try{const r=calc(i.value);S.tape.push({e:i.value,r});S.tape=S.tape.slice(-8);i.value=String(r);$('#tape').innerHTML=tapeHTML();$('#tape').scrollTop=1e4;save()}catch(e){i.value='Error'}}
+  else{if(i.value==='Error')i.value='';i.value+=k}}
+
+function questionHTML(q){
+  if(q.type==='choice')return`<div class="opts" role="radiogroup">${q.options.map((o,i)=>`<label><input type="radio" name="${q.id}" data-q="${q.id}" value="${i}"${String(S.ans[q.id])===String(i)?' checked':''}> ${esc(o)}</label>`).join('')}</div>`;
+  return`<div class="answer"><label for="in_${q.id}">Answer</label><input id="in_${q.id}" data-q="${q.id}" inputmode="decimal" autocomplete="off" value="${esc(S.ans[q.id]||'')}"><span>${q.unit}</span></div><p style="color:var(--soft);font-size:.9rem;margin-top:.5rem">${q.dp?`Give ${q.dp} decimal place${q.dp>1?'s':''}.`:'Give a whole number.'}</p>`}
+
+function chartSVG(c,names,letter,untitled){
+  const W=360,H=210,col=['#9db8d8','#1f4f8b'],pal=['#1f4f8b','#c58a1c','#4b8f79'];
+  let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart ${letter}">${untitled?'':`<text x="0" y="12" font-size="13" font-weight="700" fill="#16233b">Chart ${letter}</text>`}`;
+  const max=Math.max(...c.series.flat())*1.15, base=180, y=v=>base-v/max*140;
+  const legend=(items,colors)=>items.map((t,i)=>`<rect x="${90+i*100}" y="3" width="10" height="10" fill="${colors[i]}"/><text x="${104+i*100}" y="12" font-size="11" fill="#16233b">${t}</text>`).join('');
+  if(c.kind==='pies'){
+    o+=legend(names,pal);
+    c.series.forEach((s,j)=>{const tot=s.reduce((a,b)=>a+b,0),cx=90+j*180,cy=105,r=65;let a=-Math.PI/2;
+      s.forEach((v,i)=>{const b=a+v/tot*2*Math.PI;o+=`<path d="M${cx} ${cy}L${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)}A${r} ${r} 0 ${b-a>Math.PI?1:0} 1 ${cx+r*Math.cos(b)} ${cy+r*Math.sin(b)}Z" fill="${pal[i]}" stroke="#fff"/>`;const m=(a+b)/2;o+=`<text x="${cx+r*.62*Math.cos(m)}" y="${cy+r*.62*Math.sin(m)+4}" font-size="10" fill="#fff" text-anchor="middle">${Math.round(v/tot*100)}%</text>`;a=b});
+      o+=`<text x="${cx}" y="195" font-size="11" text-anchor="middle" fill="#16233b">${c.labels[j]}</text>`});
+  }else{
+    o+=legend(c.labels,col)+`<line x1="10" x2="350" y1="${base}" y2="${base}" stroke="#8f9ba0"/>`;
+    names.forEach((n,i)=>{const cx=65+i*115;o+=`<text x="${cx}" y="196" font-size="11" text-anchor="middle" fill="#16233b">${n}</text>`;
+      c.series.forEach((s,j)=>{const x=c.kind==='lines'?cx:cx-34+j*35;
+        if(c.kind==='grouped')o+=`<rect x="${x}" y="${y(s[i])}" width="32" height="${base-y(s[i])}" fill="${col[j]}"/>`;else o+=`<circle cx="${x}" cy="${y(s[i])}" r="4" fill="${col[j]}"/>`;
+        o+=`<text x="${c.kind==='lines'?x+7:x+16}" y="${y(s[i])+(c.kind==='lines'?((s[i]>c.series[1-j][i]||(s[i]===c.series[1-j][i]&&j))?-7:14):-4)}" font-size="10" fill="#16233b" text-anchor="${c.kind==='lines'?'start':'middle'}">${s[i]}</text>`})});
+    if(c.kind==='lines')c.series.forEach((s,j)=>o+=`<polyline fill="none" stroke="${col[j]}" stroke-width="2.5" points="${s.map((v,i)=>`${65+i*115},${y(v)}`).join(' ')}"/>`);
+  }
+  return o+'</svg>'}
+
+/* ---------- Phases ---------- */
+function phaseA(){
+  const d=X.study.data,v=X.study.names;
+  const table=(title,cols)=>`<div class="sheet"><h3>${title}</h3><div class="scroll"><table><tr><th>Valley</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${v.map((n,i)=>`<tr><th>${n}</th>${cols.map(c=>`<td>${chip(d[c[1]+'_'+i])}</td>`).join('')}</tr>`).join('')}</table></div></div>`;
+  return`<div class="sheet goal"><h2>Research goal</h2><p>${X.study.goal}</p><p style="margin:0">Drag every figure you will need into the journal. Leave out the rest. You cannot return to this screen.</p></div>
+  ${table('Exhibit 1. Hive census',[['Colonies, spring five years ago','c5'],['Colonies, last spring','c1'],['Colonies, this spring','c2']])}
+  ${table('Exhibit 2. Land register',[['Total land area (ha)','land'],['Orchard area (ha)','area'],['Registered beekeepers','keep']])}
+  ${table('Exhibit 3. Harvest monitoring',[['Fruit set last year (%)','f1'],['Fruit set this year (%)','f2'],['Honey per colony (kg)','honey']])}
+  <div class="sheet"><h3>Exhibit 4. Adviser’s note</h3><p style="line-height:2.1">Growers kept orchards of trees averaging ${chip(d.age)} years old. This season we logged ${chip(d.frost)} frost nights during blossom and ${chip(d.species)} species of wild bee. Hives can be rented for ${chip(d.fee)} per colony per season. For reliable pollination we recommend at least ${chip(d.rec,d.rec.value.toFixed(1))} colonies for every hectare of orchard.</p></div>`}
+const goalMini=()=>`<details style="max-width:900px"><summary>Research goal</summary><p style="margin:.5rem 0 0">${X.study.goal}</p></details>`;
+const qList=()=>S.phase===1?X.study.B:X.cases;
+function phaseQ(){
+  const list=qList(),q=list[S.qi];
+  return`${S.phase===1?goalMini():''}<div class="sheet"><h2>${S.phase===1?'Question':'Case'} ${S.qi+1} of ${list.length}: ${q.title}</h2><p>${q.text}</p>${questionHTML(q)}</div>`}
+function phaseC(){
+  if(S.qi===1){const c=X.study.chart;return`<div class="sheet"><h2>Choose the chart</h2><p style="margin:0">${c.text}</p></div><div class="charts">${c.charts.map((ch,i)=>`<label><input type="radio" name="chart" data-q="chart" value="${i}"${String(S.ans.chart)===String(i)?' checked':''}> Chart ${'ABCD'[i]}${chartSVG(ch,X.study.names,'ABCD'[i],true)}</label>`).join('')}</div>`}
+  const R=X.study.report;
+  const sel=i=>`<select data-q="${R[i].id}" aria-label="${R[i].title}"><option value="">choose</option>${R[i].options.map((o,j)=>`<option value="${j}"${String(S.ans[R[i].id])===String(j)?' selected':''}>${o}</option>`).join('')}</select>`;
+  const inp=i=>`<input data-q="${R[i].id}" inputmode="decimal" autocomplete="off" aria-label="${R[i].title}" value="${esc(S.ans[R[i].id]||'')}">`;
+  return`${goalMini()}<div class="sheet report"><h2>Complete the report</h2>
+  <p>Between last spring and this spring, the total number of colonies in the three valleys ${sel(0)} by ${inp(1)} % (one decimal place).</p>
+  <p>This spring, ${sel(2)} has the most colonies per hectare of orchard. Measured against the adviser’s recommendation, the number of valleys with enough colonies is ${sel(3)}.</p>
+  <p>This year’s fruit set weighted by orchard area is ${sel(4)} the simple average of the three valleys.</p>
+  <p>To bring every valley up to the recommendation, a total of ${inp(5)} extra colonies would be needed (whole colonies in each valley).</p></div>`}
+
+const itemId=()=>S.phase===0?'A':S.phase===2?(S.qi?'chart':'report'):qList()[S.qi].id;
+function runScreen(){
+  const p=S.phase,side=p<3;
+  let foot='';
+  if(p===0)foot=`<button class="primary push" data-act="nextPhase">Finish collecting</button>`;
+  else{const n=p===2?2:qList().length,last=S.qi===n-1;
+    const filled=i=>p===2?(i?S.ans.chart!==undefined:X.study.report.some(r=>S.ans[r.id])):!!S.ans[qList()[i].id];
+    foot=`<button data-act="prev"${S.qi===0?' disabled':''}>Previous</button><nav class="dots" aria-label="Items">${[...Array(n)].map((_,i)=>`<button data-act="goto" data-i="${i}" class="${i===S.qi?'on ':''}${filled(i)?'filled':''}">${i+1}</button>`).join('')}</nav>${last?`<button class="primary push" data-act="nextPhase">${p===3?'Submit module':'Finish phase '+'ABC'[p]}</button>`:`<button class="primary push" data-act="next">Next</button>`}`}
+  app.innerHTML=`${bar('Module 1: Research study',p,true)}<div class="body${side||p===3?'':' solo'}"><main class="work" id="work">${p===0?phaseA():p===2?phaseC():phaseQ()}</main><aside class="side">${side?journalHTML(p===0):'<div style="flex:1;padding:1rem;color:var(--soft)">These cases are separate from the study. Use only the figures in each case.</div>'}${p>0?calcHTML():''}</aside></div><footer class="foot"><button class="link" data-act="abandon">Abandon exam</button>${foot}</footer>`;
+  tick()}
+
+/* ---------- Intro and tutorial ---------- */
+function intro(){
+  app.innerHTML=`<div class="scrollpage">${bar('Mock assessment',null,false)}<div class="center"><h1>Game-based consulting assessment</h1><p>A practice exam with original content. The full exam lasts 95 minutes.</p>
+  <div class="sheet"><div class="scroll"><table><tr><th>Module</th><th>Time</th><th>In this build</th></tr><tr><td>1. Research study</td><td>35 min</td><td class="ok">Ready</td></tr><tr><td>2. Ocean cleanup</td><td>30 min</td><td>Not built yet</td></tr><tr><td>3. Leadership lab</td><td>30 min</td><td>Not built yet</td></tr></table></div></div>
+  <div class="sheet"><h3>Rules</h3><ul><li>The test runs in full screen where your browser allows it.</li><li>The tutorial is untimed. Each module then has its own countdown.</li><li>There is no pause. Closing or reloading the page does not stop the clock.</li><li>No hints or feedback until the end.</li><li>When time runs out, your answers are submitted as they are.</li><li>Use a laptop or desktop with a mouse. Paper for notes is allowed; use only the on-screen calculator.</li></ul></div>
+  <button class="primary" data-act="start">Enter full screen and open tutorial</button> <span style="color:var(--soft)">Exam code ${S.seed}</span></div></div>`}
+const TUT=['Collecting data','Calculator and answers','Moving through the module'];
+function tutorial(){
+  const t=S.tut;let body='';
+  if(t===0)body=`<p>In phase A you read a research goal, then <b>drag</b> useful figures into your journal. With a keyboard, focus a figure and press Enter. Irrelevant figures lower your score.</p><p>Try it. A café wants to know its sales per day. It sold <span class="chip" tabindex="0" role="button" data-practice="Cups sold this week" data-v="840">840</span> cups this week and has <span class="chip" tabindex="0" role="button" data-practice="Number of tables" data-v="12">12</span> tables.</p><div class="journal" id="journal" style="flex:none;height:140px"><h3>Practice journal</h3><ul id="plist"></ul></div>`;
+  if(t===1)body=`<p>The calculator accepts clicks or typing; press Enter for the result. Click a figure in the journal or a line in the history to send it to the calculator. Type answers as plain numbers. Check how many decimal places each question asks for.</p><p>Try it: what is 840 ÷ 7?</p><div style="max-width:300px">${calcHTML()}</div><div class="answer"><label for="pr">Practice answer</label><input id="pr" inputmode="decimal"></div>`;
+  if(t===2)body=`<ul><li><b>A. Collect.</b> One screen. Once you leave it, the journal is locked.</li><li><b>B. Analyse.</b> 7 questions using only your journal and the calculator.</li><li><b>C. Report.</b> Fill in a written report, then choose a chart.</li><li><b>D. Cases.</b> 6 short, unrelated maths cases.</li></ul><p>You may move between items inside a phase. You cannot go back to a finished phase. The 35 minutes cover all four phases, so budget about 7, 13, 6 and 9 minutes.</p><p><b>The countdown starts as soon as you press the button below.</b></p>`;
+  app.innerHTML=`<div class="scrollpage">${bar('Module 1 tutorial (untimed)',null,false)}<div class="center"><div class="sheet"><h2>${TUT[t]}</h2>${body}</div><div style="display:flex;gap:.6rem">${t?'<button data-act="tprev">Previous</button>':''}${t<2?'<button class="primary" data-act="tnext">Next</button>':'<button class="primary" data-act="begin">Start the 35-minute module</button>'}<button class="link" data-act="abandon">Abandon exam</button></div></div></div>`}
+
+/* ---------- Results ---------- */
+const SKILLS={data:['Selecting data','Before touching the figures, write the goal as 3 or 4 quantities you must measure. Collect only what feeds them.'],
+ pct:['Percentage change','Drill (new ÷ old − 1). For totals, add first and take the percentage afterwards.'],
+ rate:['Per-unit rates and gaps','Practise "x per y" and "how many more to reach the target", rounding up when units are whole.'],
+ weighted:['Weighted averages','Multiply each value by its weight, add, divide by total weight. Also practise solving backwards for one missing group.'],
+ ratio:['Ratios and shares','Convert ratios to one "part" first. Practise comparing one share with another.'],
+ compound:['Combined percentage changes','Turn each change into a multiplier (+12% = 1.12) and multiply them.'],
+ reverse:['Reverse percentages','Divide by the multiplier. Never add the discount back on.'],
+ breakeven:['Break-even and profit targets','(Fixed cost + target) ÷ margin per unit, rounded up.'],
+ funnel:['Multi-step funnels','Name what each percentage is a percentage of before multiplying.'],
+ chart:['Choosing charts','Comparison: bars. Change over time: lines. Parts of one whole: pie or stacked bar. Always check the plotted figures.']};
+const TARGET={A:420,b:110,report:300,chart:60,d:90};
+function grade(){
+  const d=X.study.data,keys=Object.values(d).filter(x=>x.key),got=keys.filter(x=>S.journal.includes(x.id)),extra=S.journal.filter(id=>!d[id].key);
+  const mark=q=>({q,ok:isRight(q,S.ans[q.id])});
+  const B=X.study.B.map(mark),C=[...X.study.report,X.study.chart].map(mark),D=X.cases.map(mark);
+  const n=l=>l.filter(x=>x.ok).length;
+  const parts=[['A. Collect',Math.max(0,got.length-extra.length),keys.length],['B. Analyse',n(B),B.length],['C. Report',n(C),C.length],['D. Cases',n(D),D.length]];
+  const total=Math.round(parts.reduce((s,p)=>s+p[1]/p[2],0)/4*100);
+  return{keys,got,extra,B,C,D,parts,total}}
+const shown=(q,a)=>{if(a===undefined||a==='')return'No answer';if(q.type==='num')return esc(a)+(q.unit?' '+q.unit:'');if(q.type==='chart')return'Chart '+'ABCD'[a];return esc(q.options[a])};
+const right=q=>q.type==='num'?fmt(q.answer,q.dp)+(q.unit?' '+q.unit:''):q.type==='chart'?'Chart '+'ABCD'[q.answer]:q.options[q.answer];
+function results(){
+  const g=grade(),d=X.study.data;
+  const missed=[...g.B,...g.C,...g.D].filter(x=>!x.ok);
+  const timeRows=[['A','Phase A: collecting data',TARGET.A,`${g.got.length}/${g.keys.length} needed, ${g.extra.length} extra`,g.got.length===g.keys.length&&!g.extra.length],
+    ...g.B.map((x,i)=>[x.q.id,`B${i+1}. ${x.q.title}`,TARGET.b,'',x.ok]),
+    ['report','C. Report (6 blanks)',TARGET.report,`${g.C.slice(0,6).filter(x=>x.ok).length}/6`,g.C.slice(0,6).every(x=>x.ok)],
+    ['chart','C. Chart choice',TARGET.chart,'',g.C[6].ok],
+    ...g.D.map((x,i)=>[x.q.id,`D${i+1}. ${x.q.title}`,TARGET.d,'',x.ok])];
+  const weak={};missed.forEach(x=>weak[x.q.skill]=(weak[x.q.skill]||0)+1);
+  const lost=g.keys.length-g.got.length+g.extra.length;if(lost)weak.data=lost;
+  const order=Object.keys(weak).sort((a,b)=>weak[b]-weak[a]);
+  const slow=timeRows.filter(r=>(S.times[r[0]]||0)>r[2]*1000*1.3).map(r=>r[1]);
+  const unseen=timeRows.filter(r=>!S.times[r[0]]).map(r=>r[1]);
+  const sect=(label,list)=>list.map(([x,l])=>x.ok?'':`<details><summary>${l}: ${x.q.title.replace('Report: ','')}</summary><p style="margin-top:.5rem">${x.q.type==='chart'||x.q.id[0]!=='r'?x.q.text:'A blank in the written report.'}</p>${x.q.type==='chart'?`<div class="charts">${x.q.charts.map((c,i)=>`<div>${chartSVG(c,X.study.names,'ABCD'[i])}</div>`).join('')}</div>`:''}<p>Your answer: <span class="no">${shown(x.q,S.ans[x.q.id])}</span>. Correct answer: <span class="ok">${right(x.q)}</span></p><ol>${x.q.steps.map(s=>`<li>${s}</li>`).join('')}</ol></details>`).join('');
+  const dataMistakes=lost?`<details><summary>Phase A: data selection</summary>${g.keys.length>g.got.length?`<p style="margin-top:.5rem"><b>Needed but not collected</b></p><ul>${g.keys.filter(k=>!S.journal.includes(k.id)).map(k=>`<li>${k.label}: ${fmt(k.value)}</li>`).join('')}</ul>`:''}${g.extra.length?`<p><b>Collected but not needed</b></p><ul>${g.extra.map(i=>`<li>${d[i].label}</li>`).join('')}</ul>`:''}<p>The goal asks about change since last spring (colonies last spring and this spring), enough colonies for the orchards (orchard area and the recommended density) and fruit set this year.</p></details>`:'';
+  app.innerHTML=`<div class="scrollpage">${bar('Results',null,false)}<div class="center" style="max-width:920px">
+  <div class="sheet"><h2>Module 1: Research study</h2><div class="big">${g.total}%</div><p>${S.timedOut?'Time ran out and the module was submitted automatically.':`Submitted with ${mmss(S.end-S.finished)} to spare.`}${S.exits?` You left full screen ${S.exits} time${S.exits>1?'s':''}.`:''} Each phase counts for a quarter. In phase A every extra figure cancels one needed figure.</p>
+  <div class="scores">${g.parts.map(p=>`<div><b>${p[0]}</b><br>${p[1]} of ${p[2]}<div class="meter"><i style="width:${p[1]/p[2]*100}%"></i></div></div>`).join('')}</div></div>
+  <div class="sheet"><h3>Time per question</h3><div class="scroll"><table><tr><th>Item</th><th>Your time</th><th>Guide</th><th>Result</th></tr>${timeRows.map(r=>`<tr><td>${r[1]}</td><td class="${(S.times[r[0]]||0)>r[2]*1300?'slow':''}">${S.times[r[0]]?dur(S.times[r[0]]):'Not reached'}</td><td>${dur(r[2]*1000)}</td><td class="${r[4]?'ok':'no'}">${r[4]?'Correct':'Missed'}${r[3]?' ('+r[3]+')':''}</td></tr>`).join('')}</table></div></div>
+  <div class="sheet"><h3>Mistakes and worked solutions</h3>${missed.length||lost?dataMistakes+sect('',g.B.map((x,i)=>[x,'B'+(i+1)]))+sect('',g.C.map((x,i)=>[x,i<6?'C, blank '+(i+1):'C, chart']))+sect('',g.D.map((x,i)=>[x,'D'+(i+1)])):'<p>No mistakes in this module.</p>'}</div>
+  <div class="sheet"><h3>What to practise next</h3>${order.length?`<ol>${order.slice(0,4).map(s=>`<li><b>${SKILLS[s][0]}</b> (${weak[s]} lost). ${SKILLS[s][1]}</li>`).join('')}</ol>`:'<p>Accuracy was complete. Aim to finish faster on a new exam.</p>'}${unseen.length?`<p><b>Never reached:</b> ${unseen.join('; ')}. Set a time limit per phase and move on when you hit it.</p>`:''}${slow.length?`<p><b>Slow items:</b> ${slow.join('; ')}.</p>`:''}</div>
+  <button class="primary" data-act="newExam">New exam</button> <span style="color:var(--soft)">This was exam code ${S.seed}</span></div></div>`}
+
+function render(){
+  closeModal();
+  if(S.screen==='intro')intro();
+  else if(S.screen==='tutorial')tutorial();
+  else if(S.screen==='run'){runScreen();track(itemId());save()}
+  else if(S.screen==='timeup'){app.innerHTML=`<div class="scrollpage">${bar('Module 1: Research study',null,false)}<div class="center"><div class="sheet"><h1>Time is up</h1><p>Your answers have been submitted. Moving on in <span id="count">5</span> seconds.</p></div></div></div>`;
+    let n=5;const t=setInterval(()=>{if(S.screen!=='timeup')return clearInterval(t);if(--n<=0){clearInterval(t);S.screen='results';save();leaveFull();render()}else{const c=$('#count');if(c)c.textContent=n}},1000)}
+  else results()}
+
+/* ---------- Events ---------- */
+function addData(id){if(S.screen!=='run'||S.phase!==0||S.journal.includes(id)||expired())return;S.journal.push(id);save();refreshJournal()}
+function refreshJournal(){const j=$('#journal'),top=j.scrollTop;j.outerHTML=journalHTML(true);$('#journal').scrollTop=top;document.querySelectorAll('.chip[data-id]').forEach(c=>c.classList.toggle('used',S.journal.includes(c.dataset.id)))}
+function addPractice(el){const l=$('#plist');if(l&&!el.classList.contains('used')){el.classList.add('used');l.insertAdjacentHTML('beforeend',`<li><span>${el.dataset.practice}</span><b>${el.dataset.v}</b></li>`)}}
+const collect=el=>el.dataset.practice?addPractice(el):addData(el.dataset.id);
+let drag=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c||c.classList.contains('used')||e.button)return;e.preventDefault();drag={c,x:e.clientX,y:e.clientY,g:null}});
+const overJournal=e=>{const j=$('#journal');if(!j)return false;const r=j.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
+document.addEventListener('pointermove',e=>{if(!drag)return;
+  if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;const d=drag.c.dataset.id&&X.study.data[drag.c.dataset.id];drag.g=document.createElement('div');drag.g.className='ghost';drag.g.textContent=d?`${d.label}: ${drag.c.textContent}`:`${drag.c.dataset.practice}: ${drag.c.textContent}`;document.body.appendChild(drag.g)}
+  drag.g.style.left=Math.min(e.clientX+12,innerWidth-270)+'px';drag.g.style.top=e.clientY+12+'px';const j=$('#journal');if(j){j.classList.toggle('over',overJournal(e));
+    if(innerWidth<=820){if(e.clientY>innerHeight-60)scrollBy(0,14);else if(e.clientY<60)scrollBy(0,-14)}}});
+const endDrag=(e,drop)=>{if(!drag)return;const d=drag;drag=null;if(d.g){d.g.remove();const j=$('#journal');if(j)j.classList.remove('over');if(drop&&overJournal(e))collect(d.c)}};
+document.addEventListener('pointerup',e=>endDrag(e,true));document.addEventListener('pointercancel',e=>endDrag(e,false));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.classList.contains('chip')){e.preventDefault();collect(e.target)}
+  if(e.target.id==='screen'&&(e.key==='Enter'||e.key==='=')){e.preventDefault();press('=')}});
+function record(e){const q=e.target.dataset.q;if(!q||S.screen!=='run')return;if(expired())return timeUp();S.ans[q]=e.target.value;if(S.ans[q]==='')delete S.ans[q];save();
+  const dot=$('.dots button.on');if(dot)dot.classList.add('filled')}
+document.addEventListener('input',record);document.addEventListener('change',record);
+document.addEventListener('click',e=>{
+  const key=e.target.closest('[data-key]');if(key)return press(key.dataset.key);
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(expired())return timeUp();
+  if(a==='use'){const i=$('#screen');if(i){if(i.value==='Error')i.value='';i.value=/[+\-−×÷*/(]$/.test(i.value)?i.value+b.dataset.v:String(b.dataset.v)}return}
+  if(a==='drop'){S.journal=S.journal.filter(i=>i!==b.dataset.id);save();return refreshJournal()}
+  if(a==='start'){goFull();S.screen='tutorial';S.tut=0}
+  else if(a==='tnext')S.tut++;else if(a==='tprev')S.tut--;
+  else if(a==='begin'){goFull();waived=false;S.screen='run';S.phase=0;S.qi=0;S.tape=[];S.start=Date.now();S.end=S.start+DURATION}
+  else if(a==='prev')S.qi--;else if(a==='next')S.qi++;else if(a==='goto')S.qi=+b.dataset.i;
+  else if(a==='nextPhase'){const p=S.phase,msg=p===0?`You have ${S.journal.length} figures in your journal. You cannot add or remove any later.`:p===3?'You will not be able to change any answer.':'You cannot return to this phase.';
+    return ask(p===3?'Submit the module?':`Finish phase ${'ABCD'[p]}?`,msg,p===3?'Submit':'Finish phase',()=>{if(expired())return timeUp();if(p===3)return finish();S.phase=p+1;S.qi=0;render()})}
+  else if(a==='yes'){const f=confirmFn;closeModal();return f&&f()}
+  else if(a==='no')return closeModal();
+  else if(a==='refull'){goFull();return closeModal()}
+  else if(a==='waive'){waived=true;return closeModal()}
+  else if(a==='abandon')return ask('Abandon this exam?','Your answers are discarded and no score is given.','Abandon',()=>{leaveFull();start(newSeed())});
+  else if(a==='newExam')return start(newSeed());
+  save();render()});
+
+function start(seed){S=fresh(seed);X=makeExam(seed);save();render()}
+(function boot(){const s=load();if(s){S=s;X=makeExam(S.seed);if(S.screen==='run'&&Date.now()>=S.end)return timeUp();if(S.screen==='timeup')S.screen='results';render()}else start(newSeed())})();
+</script>
+</body>
+</html>
